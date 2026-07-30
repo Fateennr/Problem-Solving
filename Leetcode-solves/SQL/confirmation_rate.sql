@@ -34,7 +34,7 @@
     
 select s.user_id, 
 (
-    round(
+    round( -- use round function to keep the value within the decimal of 2
     sum(
         case 
             when c.action = "confirmed" 
