@@ -5,19 +5,44 @@
 
    int main()
    { 
-    
-    vector<int> v;
+        int t;
+        cin>>t;
 
-    v.push_back(3);
+        while(t--){
+            int n;
+            cin>>n;
 
-    v.push_back(1);
-    v.push_back(2);
-   
+            string s;
+            cin >> s;
 
-    do {
+            vector<bool>arr(n+10);
+            long long cost = 0, value=1;
 
-        cout<<v[0]<<" "<<v[1]<<" "<<v[2]<<endl;
+            
+            for(int i=1; i<=n;i++){
 
-    }while( next_permutation( v.begin(), v.end() ) );
+                value = i;
+
+                int multiplier = 0;
+
+                while(value <= n){
+
+                    value = i * ++multiplier;
+                    // cout << " value now " << value << "\n";
+
+                    if(value <= n && s[value-1] == '0' && arr[value] != true)
+                    {
+                        arr[value] = true;
+                        cost += i;
+                    }
+                    else if(value > n || s[value-1] == '1' ){
+                        // cout << "sec cond value " << i << "\n";
+                        break;
+                    }   
+                }
+            }
+
+            cout << cost << "\n";
+        }
 
    }
